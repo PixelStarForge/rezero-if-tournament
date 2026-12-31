@@ -1,0 +1,9 @@
+{
+  "title": "Re:Zero IF Tournament",
+  "subtitle": "Nine timelines, one round-robin bracket. Every faction faces every other once — one point per victory.",
+  "siteUrl": "https://pixelstarforge.github.io/rezero-if-tournament/",
+  "redditSeriesUrl": "",
+  "tiebreakerMode": "head_to_head",
+  "currentRound": null,
+  "matches": []
+}

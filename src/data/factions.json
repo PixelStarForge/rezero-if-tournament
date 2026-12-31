@@ -1,0 +1,157 @@
+[
+  {
+    "id": "envy",
+    "name": "Envy",
+    "routeTitle": "Main Route",
+    "origin": "Web & Light Novel",
+    "accent": "#9E84E8",
+    "accentSoft": "rgba(158, 132, 232, 0.14)",
+    "crest": "envy",
+    "summary": "Natsuki Subaru alongside the Emilia Camp as forged through the main timeline.",
+    "members": [
+      { "name": "Natsuki Subaru", "role": "Camp Strategist", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Emilia", "role": "Royal Candidate", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Beatrice", "role": "Great Spirit", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Garfiel Tinsel", "role": "Shield of the Sanctuary", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Otto Suwen", "role": "Internal Affairs", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Petra Leyte", "role": "Maid & Attendant", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Frederica Baumann", "role": "Head Maid", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true }
+    ]
+  },
+  {
+    "id": "pride",
+    "name": "Pride",
+    "routeTitle": "Ayamatsu IF",
+    "origin": "Arc 1 Divergence",
+    "accent": "#D44D47",
+    "accentSoft": "rgba(212, 77, 71, 0.14)",
+    "crest": "pride",
+    "summary": "The arsonist who burned Lugunica to crown Emilia, backed by assassins and a ruthless network.",
+    "members": [
+      { "name": "Natsuki Subaru", "role": "Archbishop of Pride", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Elsa Granhiert", "role": "Bowel Hunter", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Meili Portroute", "role": "Mabeast Tamer", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Ferris", "role": "Blue Healer", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Otto Suwen", "role": "Merchant Ally", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Fire Spirit", "role": "Contracted Spirit", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": false }
+    ]
+  },
+  {
+    "id": "wrath",
+    "name": "Wrath",
+    "routeTitle": "Oboreru IF",
+    "origin": "Arc 2 Divergence",
+    "accent": "#DB803B",
+    "accentSoft": "rgba(219, 128, 59, 0.14)",
+    "crest": "wrath",
+    "summary": "The Purge King's citadel in Kararagi, anchored by the fastest swordsman and the Admirer.",
+    "members": [
+      { "name": "Natsuki Subaru", "role": "The Purge King", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Halibel", "role": "The Admirer", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Cecilus Segmunt", "role": "Blue Lightning", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Emilia", "role": "Captive Silver", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Puck", "role": "Beast of the End", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true }
+    ]
+  },
+  {
+    "id": "sloth",
+    "name": "Sloth",
+    "routeTitle": "Rem IF",
+    "origin": "Arc 3 Divergence",
+    "accent": "#66A9C9",
+    "accentSoft": "rgba(102, 169, 201, 0.14)",
+    "crest": "sloth",
+    "summary": "A quiet life in Kararagi guarded by two of the deadliest beings walking the city.",
+    "members": [
+      { "name": "Natsuki Subaru", "role": "Father & Husband", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Rem", "role": "Oni Protector", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Halibel", "role": "The Admirer", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Zarestia", "role": "Great Spirit of Wind", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true }
+    ]
+  },
+  {
+    "id": "greed",
+    "name": "Greed",
+    "routeTitle": "Kasaneru IF",
+    "origin": "Arc 4 Divergence",
+    "accent": "#D4AF5A",
+    "accentSoft": "rgba(212, 175, 90, 0.14)",
+    "crest": "greed",
+    "summary": "Bound by Echidna's contract, perfected through countless deaths to preserve every outcome.",
+    "members": [
+      { "name": "Natsuki Subaru", "role": "Witch's Contractor", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Emilia", "role": "Royal Candidate", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Garfiel Tinsel", "role": "Sanctuary Guardian", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Echidna", "role": "Witch of Greed", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Roswaal L. Mathers", "role": "Court Mage", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Beatrice", "role": "Great Spirit", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true }
+    ]
+  },
+  {
+    "id": "gluttony",
+    "name": "Gluttony",
+    "routeTitle": "Tsugihagu IF",
+    "origin": "Arc 6 Divergence",
+    "accent": "#CFC5B4",
+    "accentSoft": "rgba(207, 197, 180, 0.14)",
+    "crest": "gluttony",
+    "summary": "Only two remain standing against the world — a hollow Subaru hunting names and his loyal Sage's apprentice.",
+    "members": [
+      { "name": "Natsuki Subaru", "role": "The Patchwork", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Shaula", "role": "Guardian of the Watchtower", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true }
+    ]
+  },
+  {
+    "id": "revenge",
+    "name": "Revenge",
+    "routeTitle": "Aganau IF",
+    "origin": "Lost in Memories",
+    "accent": "#C05064",
+    "accentSoft": "rgba(192, 80, 100, 0.14)",
+    "crest": "revenge",
+    "summary": "A battered, older Subaru assembling an unlikely band of killers and loyal companions for retribution.",
+    "members": [
+      { "name": "Natsuki Subaru", "role": "Avenger", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Elsa Granhiert", "role": "Bowel Hunter", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Ferris", "role": "Blue Healer", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Beatrice", "role": "Great Spirit", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Patrasche", "role": "Earth Dragon", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Mimi Pearlbaton", "role": "Iron Fang Vice-Captain", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true }
+    ]
+  },
+  {
+    "id": "sasageru",
+    "name": "Sasageru",
+    "routeTitle": "Sasageru IF",
+    "origin": "400-Year Seal Route",
+    "accent": "#58B392",
+    "accentSoft": "rgba(88, 179, 146, 0.14)",
+    "crest": "sasageru",
+    "summary": "A future era forged across centuries to unseal Subaru and Beatrice, gathering monstrously powerful allies.",
+    "members": [
+      { "name": "Natsuki Subaru", "role": "Unsealed Star", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Lumera", "role": "Great Spirit", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": false },
+      { "name": "Arakiya", "role": "Spirit Eater", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Madelyn", "role": "Dragons' Kin", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Beatrice", "role": "Great Spirit", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Witch of Melancholy", "role": "Authority Bearer", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": false },
+      { "name": "Shaula (Scorpion)", "role": "Crimson Scorpion", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Nicola Suwen", "role": "Descendant of Otto", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": false }
+    ]
+  },
+  {
+    "id": "alcor",
+    "name": "Alcor",
+    "routeTitle": "Lost in Memories",
+    "origin": "Game Original Route",
+    "accent": "#7689E0",
+    "accentSoft": "rgba(118, 137, 224, 0.14)",
+    "crest": "alcor",
+    "summary": "Born from shattered memories and dream magic — Alcor stands alongside Shion, Lilac, and the Spirit of Possibilities.",
+    "members": [
+      { "name": "Alcor", "role": "The Corrupted Star", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Tesera", "role": "Great Spirit of Possibilities", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Shion / Lilac", "role": "Dream Magic Users", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true }
+    ]
+  }
+]
