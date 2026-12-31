@@ -2,7 +2,7 @@
 
 A static GitHub Pages tracker for a 9-faction Re:Zero IF round-robin tournament (**36 unique matches**, 1 point per win, random draw order).
 
-Public visitors can view live standings, the 9×9 head-to-head matrix, completed rounds, faction dossiers with artwork source credits, and a preview randomizer. **No public user can edit results** — all official draws and winners are committed directly to this repository.
+Public visitors can view live standings, the 9×9 head-to-head matrix, completed rounds, and faction dossiers with artwork source credits. **No public user can draw matchups or edit results** — all official draws and winners are committed directly to this repository.
 
 ## Participating Factions
 - **Envy** (*Main Route*) — Natsuki Subaru, Emilia, Beatrice, Garfiel Tinsel, Otto Suwen, Petra Leyte, Frederica Baumann

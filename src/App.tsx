@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import factionsData from './data/factions.json';
 import tournamentData from './data/tournament.json';
-import type { ActiveTab, Faction, Pairing, TournamentState } from './types';
-import { canonicalPairKey, getTournamentSummary } from './lib/tournament';
+import type { ActiveTab, Faction, TournamentState } from './types';
+import { getTournamentSummary, toRomanNumeral } from './lib/tournament';
 import { buildHashRoute, parseHashRoute } from './lib/hashRoute';
 import { VsPoster } from './components/VsPoster';
-import { DrawRandomizer } from './components/DrawRandomizer';
 import { StandingsTable, StandingsView } from './components/StandingsView';
 import { RoundsView } from './components/RoundsView';
 import { FactionsView } from './components/FactionsView';
+import { FactionCrest } from './components/FactionCrest';
 
 const factions = factionsData as Faction[];
 const tournament = tournamentData as TournamentState;
@@ -31,14 +31,6 @@ export default function App() {
   const [highlightRound, setHighlightRound] = useState<number | undefined>(
     initialRoute.roundNumber,
   );
-  const [previewPair, setPreviewPair] = useState<Pairing | null>(() => {
-    if (!initialRoute.vsPair) return null;
-    const { a, b } = initialRoute.vsPair;
-    if (factions.some((f) => f.id === a) && factions.some((f) => f.id === b)) {
-      return { key: canonicalPairKey(a, b), a, b };
-    }
-    return null;
-  });
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -48,17 +40,6 @@ export default function App() {
         setSelectedFactionId(parsed.factionId);
       }
       setHighlightRound(parsed.roundNumber);
-      if (
-        parsed.vsPair &&
-        factions.some((f) => f.id === parsed.vsPair!.a) &&
-        factions.some((f) => f.id === parsed.vsPair!.b)
-      ) {
-        setPreviewPair({
-          key: canonicalPairKey(parsed.vsPair.a, parsed.vsPair.b),
-          a: parsed.vsPair.a,
-          b: parsed.vsPair.b,
-        });
-      }
     };
     window.addEventListener('hashchange', syncFromHash);
     return () => window.removeEventListener('hashchange', syncFromHash);
@@ -84,18 +65,6 @@ export default function App() {
       null,
       '',
       buildHashRoute({ tab: 'factions', factionId }),
-    );
-  };
-
-  const selectPreviewWithHash = (pair: Pairing | null) => {
-    setPreviewPair(pair);
-    window.history.replaceState(
-      null,
-      '',
-      buildHashRoute({
-        tab: 'overview',
-        vsPair: pair ? { a: pair.a, b: pair.b } : undefined,
-      }),
     );
   };
 
@@ -132,16 +101,12 @@ export default function App() {
 
   const displayedMatchup = tournament.currentRound
     ? { info: tournament.currentRound, isPreview: false }
-    : previewPair
-      ? {
-          info: {
-            round: tournament.matches.length + 1,
-            a: previewPair.a,
-            b: previewPair.b,
-          },
-          isPreview: true,
-        }
-      : null;
+    : null;
+
+  const recentMatches = useMemo(
+    () => [...tournament.matches].sort((x, y) => y.round - x.round).slice(0, 5),
+    [],
+  );
 
   const navItems: Array<{ id: ActiveTab; label: string }> = [
     { id: 'overview', label: 'Overview' },
@@ -297,14 +262,55 @@ export default function App() {
                 />
               </section>
 
-              <DrawRandomizer
-                remainingPairings={summary.remainingPairings}
-                factionsById={factionsById}
-                previewPair={previewPair}
-                hasActiveRound={Boolean(tournament.currentRound)}
-                isComplete={summary.isComplete}
-                onSelectPreview={selectPreviewWithHash}
-              />
+              <aside className="draw-panel" aria-label="Recent results and format">
+                <div>
+                  <h2 className="draw-title">Recent results</h2>
+                  <p className="draw-desc">
+                    {summary.isComplete
+                      ? 'All 36 round-robin pairings have been completed.'
+                      : `${summary.remainingCount} unplayed ${summary.remainingCount === 1 ? 'pairing remains' : 'pairings remain'}. Official matchups are drawn and published by the host.`}
+                  </p>
+                </div>
+
+                {recentMatches.length === 0 ? (
+                  <div className="empty-state" style={{ padding: '1.15rem 1rem' }}>
+                    No matches completed yet. Check back when Round 1 is drawn.
+                  </div>
+                ) : (
+                  <div className="rounds-list">
+                    {recentMatches.map((m) => {
+                      const fA = factionsById.get(m.a);
+                      const fB = factionsById.get(m.b);
+                      if (!fA || !fB) return null;
+                      const aWon = m.winner === m.a;
+                      return (
+                        <div key={m.round} className="recent-row">
+                          <span className="recent-round tabular">R{toRomanNumeral(m.round)}</span>
+                          <span className="recent-match">
+                            <span className={aWon ? 'is-winner' : ''}>
+                              <FactionCrest crest={fA.crest} size={13} color={fA.accent} /> {fA.name}
+                            </span>
+                            <span className="recent-vs">vs</span>
+                            <span className={!aWon ? 'is-winner' : ''}>
+                              <FactionCrest crest={fB.crest} size={13} color={fB.accent} /> {fB.name}
+                            </span>
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div className="draw-actions">
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => navigateTab('rounds')}
+                  >
+                    View all rounds
+                  </button>
+                </div>
+              </aside>
             </div>
           </>
         )}
