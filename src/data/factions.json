@@ -26,9 +26,11 @@
     "accent": "#D44D47",
     "accentSoft": "rgba(212, 77, 71, 0.14)",
     "crest": "pride",
+    "bannerUrl": "./images/pride_if_subaru.jpg",
+    "bannerSourceName": "Local image (public/images)",
     "summary": "The arsonist who burned Lugunica to crown Emilia, backed by assassins and a ruthless network.",
     "members": [
-      { "name": "Natsuki Subaru", "role": "Archbishop of Pride", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Natsuki Subaru", "role": "Archbishop of Pride", "imageUrl": "./images/pride_if_subaru.jpg", "sourceName": "Local image (public/images)", "sourceUrl": "", "isOfficial": false },
       { "name": "Elsa Granhiert", "role": "Bowel Hunter", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
       { "name": "Meili Portroute", "role": "Mabeast Tamer", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
       { "name": "Ferris", "role": "Blue Healer", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
@@ -95,9 +97,11 @@
     "accent": "#CFC5B4",
     "accentSoft": "rgba(207, 197, 180, 0.14)",
     "crest": "gluttony",
+    "bannerUrl": "./images/glutonny_if_subaru.png",
+    "bannerSourceName": "Local image (public/images)",
     "summary": "Only two remain standing against the world — a hollow Subaru hunting names and his loyal Sage's apprentice.",
     "members": [
-      { "name": "Natsuki Subaru", "role": "The Patchwork", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Natsuki Subaru", "role": "The Patchwork", "imageUrl": "./images/glutonny_if_subaru.png", "sourceName": "Local image (public/images)", "sourceUrl": "", "isOfficial": false },
       { "name": "Shaula", "role": "Guardian of the Watchtower", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true }
     ]
   },
@@ -109,9 +113,11 @@
     "accent": "#C05064",
     "accentSoft": "rgba(192, 80, 100, 0.14)",
     "crest": "revenge",
+    "bannerUrl": "./images/revenge_if_subaru.png",
+    "bannerSourceName": "Local image (public/images)",
     "summary": "A battered, older Subaru assembling an unlikely band of killers and loyal companions for retribution.",
     "members": [
-      { "name": "Natsuki Subaru", "role": "Avenger", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
+      { "name": "Natsuki Subaru", "role": "Avenger", "imageUrl": "./images/revenge_if_subaru.png", "sourceName": "Local image (public/images)", "sourceUrl": "", "isOfficial": false },
       { "name": "Elsa Granhiert", "role": "Bowel Hunter", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
       { "name": "Ferris", "role": "Blue Healer", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },
       { "name": "Beatrice", "role": "Great Spirit", "imageUrl": "", "sourceName": "", "sourceUrl": "", "isOfficial": true },

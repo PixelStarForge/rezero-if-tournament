@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import type { Faction, MatchRecord, StandingRow } from '../types';
 import { buildHeadToHeadMatrix, toRomanNumeral } from '../lib/tournament';
+import { FactionAvatar } from './FactionAvatar';
 import { FactionCrest } from './FactionCrest';
 
 interface StandingsTableProps {
@@ -50,13 +51,7 @@ export function StandingsTable({
                 </td>
                 <td>
                   <div className="faction-cell">
-                    {faction && (
-                      <FactionCrest
-                        crest={faction.crest}
-                        size={20}
-                        color={faction.accent}
-                      />
-                    )}
+                    {faction && <FactionAvatar faction={faction} size={compact ? 30 : 34} />}
                     <button
                       type="button"
                       className="faction-link-btn"

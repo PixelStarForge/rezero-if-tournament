@@ -5,6 +5,7 @@ import type { CurrentRound, Faction, StandingRow } from '../types';
 import { findSharedFighters, toRomanNumeral } from '../lib/tournament';
 import { downloadVsPosterPng } from '../lib/posterExport';
 import { buildHashRoute } from '../lib/hashRoute';
+import { FactionAvatar } from './FactionAvatar';
 import { FactionCrest } from './FactionCrest';
 
 interface VsPosterProps {
@@ -43,7 +44,7 @@ export function VsPoster({
   } as CSSProperties;
 
   const handleDownload = () => {
-    downloadVsPosterPng({
+    void downloadVsPosterPng({
       roundInfo,
       totalMatches,
       factionA,
@@ -92,7 +93,7 @@ export function VsPoster({
           <FactionCrest crest={factionA.crest} size={210} color={factionA.accent} className="vs-watermark" />
           <div className="vs-faction-header">
             <div className="vs-crest-row">
-              <FactionCrest crest={factionA.crest} size={30} color={factionA.accent} />
+              <FactionAvatar faction={factionA} size={factionA.bannerUrl ? 62 : 30} className={factionA.bannerUrl ? 'vs-portrait' : ''} />
               <span className="vs-route">{factionA.routeTitle}</span>
             </div>
             <h2 className="vs-name">
@@ -130,7 +131,7 @@ export function VsPoster({
           <FactionCrest crest={factionB.crest} size={210} color={factionB.accent} className="vs-watermark" />
           <div className="vs-faction-header">
             <div className="vs-crest-row">
-              <FactionCrest crest={factionB.crest} size={30} color={factionB.accent} />
+              <FactionAvatar faction={factionB} size={factionB.bannerUrl ? 62 : 30} className={factionB.bannerUrl ? 'vs-portrait' : ''} />
               <span className="vs-route">{factionB.routeTitle}</span>
             </div>
             <h2 className="vs-name">

@@ -32,7 +32,53 @@ function wrapText(
   return lines;
 }
 
-export function downloadVsPosterPng(params: ExportPosterParams): void {
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function drawRoundedPortrait(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  size: number,
+  accent: string,
+): void {
+  const radius = 10;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, size, size, radius);
+  ctx.clip();
+
+  // Consistent archival paper mat for both opaque & transparent portraits
+  const mat = ctx.createLinearGradient(x, y, x + size, y + size);
+  mat.addColorStop(0, '#f2efe9');
+  mat.addColorStop(1, '#e1ddd3');
+  ctx.fillStyle = mat;
+  ctx.fillRect(x, y, size, size);
+
+  const scale = Math.max(size / img.naturalWidth, size / img.naturalHeight);
+  const drawW = img.naturalWidth * scale;
+  const drawH = img.naturalHeight * scale;
+  ctx.drawImage(img, x + (size - drawW) / 2, y, drawW, drawH);
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.roundRect(x, y, size, size, radius);
+  ctx.stroke();
+  ctx.restore();
+}
+
+export async function downloadVsPosterPng(params: ExportPosterParams): Promise<void> {
   const {
     roundInfo,
     totalMatches,
@@ -121,6 +167,18 @@ export function downloadVsPosterPng(params: ExportPosterParams): void {
   ctx.textAlign = 'center';
   ctx.fillText('vs', width / 2, height / 2);
 
+  const [imgA, imgB] = await Promise.all([
+    factionA.bannerUrl ? loadImage(factionA.bannerUrl) : Promise.resolve(null),
+    factionB.bannerUrl ? loadImage(factionB.bannerUrl) : Promise.resolve(null),
+  ]);
+
+  if (imgA) {
+    drawRoundedPortrait(ctx, imgA, 384, 128, 124, factionA.accent);
+  }
+  if (imgB) {
+    drawRoundedPortrait(ctx, imgB, 692, 128, 124, factionB.accent);
+  }
+
   // Left faction content
   ctx.textAlign = 'left';
   ctx.fillStyle = factionA.accent;
@@ -129,7 +187,7 @@ export function downloadVsPosterPng(params: ExportPosterParams): void {
 
   ctx.fillStyle = '#edeae2';
   ctx.font = '700 76px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(factionA.name, 52, 232);
+  ctx.fillText(factionA.name, 52, 232, imgA ? 316 : 460);
 
   ctx.fillStyle = '#c5c7cf';
   ctx.font = '400 20px "Plus Jakarta Sans", system-ui, sans-serif';
@@ -163,7 +221,7 @@ export function downloadVsPosterPng(params: ExportPosterParams): void {
 
   ctx.fillStyle = '#edeae2';
   ctx.font = '700 76px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(factionB.name, width - 52, 232);
+  ctx.fillText(factionB.name, width - 52, 232, imgB ? 316 : 460);
 
   ctx.fillStyle = '#c5c7cf';
   ctx.font = '400 20px "Plus Jakarta Sans", system-ui, sans-serif';

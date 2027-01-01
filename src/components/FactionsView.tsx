@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { ExternalLink, Search, X } from 'lucide-react';
 import type { Faction, StandingRow } from '../types';
 import { searchFactionsByCharacter } from '../lib/tournament';
+import { FactionAvatar } from './FactionAvatar';
 import { FactionCrest } from './FactionCrest';
 
 interface FactionsViewProps {
@@ -115,7 +116,7 @@ export function FactionsView({
               style={{ '--tab-accent': f.accent } as CSSProperties}
               onClick={() => onSelectFaction(f.id)}
             >
-              <FactionCrest crest={f.crest} size={20} color={f.accent} />
+              <FactionAvatar faction={f} size={30} />
               <div>
                 <div className="faction-tab-name">{f.name}</div>
                 <div className="faction-tab-count">
@@ -129,12 +130,17 @@ export function FactionsView({
 
       <div role="tabpanel">
         <div className="dossier-header" style={dossierStyle}>
-          <div className="dossier-title-group">
-            <span className="dossier-route">
-              {activeFaction.routeTitle} — {activeFaction.origin}
-            </span>
-            <h2 className="dossier-name">{activeFaction.name}</h2>
-            <p className="dossier-summary">{activeFaction.summary}</p>
+          <div className="dossier-heading-row">
+            {activeFaction.bannerUrl && (
+              <FactionAvatar faction={activeFaction} size={88} className="dossier-portrait" />
+            )}
+            <div className="dossier-title-group">
+              <span className="dossier-route">
+                {activeFaction.routeTitle} — {activeFaction.origin}
+              </span>
+              <h2 className="dossier-name">{activeFaction.name}</h2>
+              <p className="dossier-summary">{activeFaction.summary}</p>
+            </div>
           </div>
 
           <div className="dossier-stats">
@@ -175,7 +181,7 @@ export function FactionsView({
                 className={`member-plate ${isMatch ? 'is-match' : ''}`}
                 style={plateStyle}
               >
-                <div className="member-art">
+                <div className={`member-art ${hasImage ? 'member-art--photo' : ''}`}>
                   {hasImage ? (
                     <img
                       src={member.imageUrl}

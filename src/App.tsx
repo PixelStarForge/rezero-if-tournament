@@ -8,6 +8,7 @@ import { VsPoster } from './components/VsPoster';
 import { StandingsTable, StandingsView } from './components/StandingsView';
 import { RoundsView } from './components/RoundsView';
 import { FactionsView } from './components/FactionsView';
+import { FactionAvatar } from './components/FactionAvatar';
 import { FactionCrest } from './components/FactionCrest';
 
 const factions = factionsData as Faction[];
@@ -199,45 +200,61 @@ export default function App() {
               })()
             ) : (
               <section className="vs-poster" aria-label="Tournament introduction">
-                <div
-                  style={{
-                    padding: '2.75rem 2.25rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.85rem',
-                    maxWidth: '64ch',
-                  }}
-                >
-                  <h1
-                    style={{
-                      margin: 0,
-                      fontFamily: 'var(--font-display)',
-                      fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)',
-                      fontWeight: 600,
-                      lineHeight: 1.02,
-                    }}
-                  >
-                    Nine IF timelines. One round-robin bracket.
-                  </h1>
-                  <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.98rem', lineHeight: 1.6 }}>
-                    {tournament.subtitle}
-                  </p>
-                  <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={() => navigateTab('factions')}
+                <div className="intro-hero">
+                  <div className="intro-hero-copy">
+                    <h1
+                      style={{
+                        margin: 0,
+                        fontFamily: 'var(--font-display)',
+                        fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)',
+                        fontWeight: 600,
+                        lineHeight: 1.02,
+                      }}
                     >
-                      Browse all 9 rosters
-                    </button>
-                    <button
-                      type="button"
-                      className="btn"
-                      onClick={() => navigateTab('standings')}
-                    >
-                      View full table & matrix
-                    </button>
+                      Nine IF timelines. One round-robin bracket.
+                    </h1>
+                    <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.98rem', lineHeight: 1.6 }}>
+                      {tournament.subtitle}
+                    </p>
+                    <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={() => navigateTab('factions')}
+                      >
+                        Browse all 9 rosters
+                      </button>
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => navigateTab('standings')}
+                      >
+                        View full table & matrix
+                      </button>
+                    </div>
                   </div>
+
+                  {factions.some((f) => f.bannerUrl) && (
+                    <div className="intro-portraits" aria-label="Featured faction leads">
+                      {factions
+                        .filter((f) => f.bannerUrl)
+                        .slice(0, 3)
+                        .map((f) => (
+                          <button
+                            key={f.id}
+                            type="button"
+                            className="intro-portrait-card"
+                            onClick={() => handleInspectFaction(f.id)}
+                          >
+                            <FactionAvatar faction={f} size={112} className="intro-portrait-img" />
+                            <span className="intro-portrait-name">{f.name}</span>
+                            <span className="intro-portrait-route" style={{ color: f.accent }}>
+                              {f.routeTitle}
+                            </span>
+                          </button>
+                        ))}
+                    </div>
+                  )}
                 </div>
               </section>
             )}

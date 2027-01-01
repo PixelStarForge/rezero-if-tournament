@@ -1053,7 +1053,7 @@ img {
 
 .member-art {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   background: linear-gradient(
     160deg,
     var(--plate-tint, rgba(158, 132, 232, 0.16)) 0%,
@@ -1068,6 +1068,16 @@ img {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.member-art--photo {
+  padding: 0;
+  background: linear-gradient(
+    155deg,
+    #f1eee8 0%,
+    color-mix(in srgb, var(--plate-accent, #9e84e8) 18%, #e4e0d7) 100%
+  );
+  box-shadow: inset 0 -20px 30px -24px rgba(16, 19, 28, 0.35);
+}
+
 .member-art img {
   position: absolute;
   inset: 0;
@@ -1075,6 +1085,51 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+}
+
+.faction-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid var(--avatar-accent, var(--border-strong));
+  background: linear-gradient(
+    155deg,
+    #f2efe9 0%,
+    color-mix(in srgb, var(--avatar-accent, #9e84e8) 22%, #e3dfd6) 100%
+  );
+}
+
+.faction-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.faction-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vs-portrait {
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.dossier-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.dossier-portrait {
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
 }
 
 .member-monogram {
@@ -1313,6 +1368,74 @@ img {
   font-style: italic;
   color: var(--text-muted);
   font-size: 0.8rem;
+}
+
+.intro-hero {
+  padding: 2.5rem 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.intro-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 56ch;
+}
+
+.intro-portraits {
+  display: flex;
+  align-items: stretch;
+  gap: 0.9rem;
+}
+
+.intro-portrait-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.65rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: rgba(16, 19, 28, 0.55);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.intro-portrait-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.intro-portrait-img {
+  border-radius: 6px;
+}
+
+.intro-portrait-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
+.intro-portrait-route {
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+@media (max-width: 960px) {
+  .intro-hero {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .intro-portraits {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
 }
 
 /* Footer */
